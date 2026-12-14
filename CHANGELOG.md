@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `cosign`, `verify`, and `release` Makefile targets that sign and verify the container image by its multi-arch manifest digest rather than its tag; the signing password is decrypted on demand and scoped to the `cosign` subprocess.
+
+### Changed
+
+- Dependabot now groups coupled packages so they are always bumped together: `react`/`react-dom` (and their types), `next`/`eslint-config-next`, and `@typescript-eslint/*`. It also checks GitHub Actions monthly ([#312](https://github.com/robertwtucker/document-host/pull/312), [#321](https://github.com/robertwtucker/document-host/pull/321)).
+- `@types/node` moved from 25.x back to 24.x to match the Node 24 runtime, and Dependabot now ignores its major updates ([#321](https://github.com/robertwtucker/document-host/pull/321)).
+- Bumped `next` and `eslint-config-next` to 16.4.5 ([#303](https://github.com/robertwtucker/document-host/pull/303), [#315](https://github.com/robertwtucker/document-host/pull/315), [#329](https://github.com/robertwtucker/document-host/pull/329)).
+- Bumped `react`/`react-dom` to 19.3.1 and `@types/react` to 19.3.3 ([#310](https://github.com/robertwtucker/document-host/pull/310), [#330](https://github.com/robertwtucker/document-host/pull/330)).
+- Bumped `next-auth` to 5.0.0-beta.32 ([#303](https://github.com/robertwtucker/document-host/pull/303)).
+- Bumped `vitest` to v5.0.3 ([#319](https://github.com/robertwtucker/document-host/pull/319)).
+- Bumped `@typescript-eslint/*` to 8.72.1 ([#326](https://github.com/robertwtucker/document-host/pull/326)).
+- Bumped `postcss` to 8.5.32 ([#302](https://github.com/robertwtucker/document-host/pull/302), [#320](https://github.com/robertwtucker/document-host/pull/320), [#327](https://github.com/robertwtucker/document-host/pull/327)).
+- Bumped `@radix-ui/react-slot` to 1.3.3, `jose` to 6.2.4, `tailwind-merge` to 3.7.0, `prettier` to 3.9.9, and `prettier-plugin-tailwindcss` to 0.8.1 ([#304](https://github.com/robertwtucker/document-host/pull/304), [#308](https://github.com/robertwtucker/document-host/pull/308), [#318](https://github.com/robertwtucker/document-host/pull/318), [#306](https://github.com/robertwtucker/document-host/pull/306), [#305](https://github.com/robertwtucker/document-host/pull/305)).
+- Updated CI actions: `actions/checkout` to v7, `actions/setup-node` to v7, and `pnpm/action-setup` to v6 ([#314](https://github.com/robertwtucker/document-host/pull/314), [#328](https://github.com/robertwtucker/document-host/pull/328), [#313](https://github.com/robertwtucker/document-host/pull/313)).
+
+### Security
+
+- `next` 16.4.5 fixes several moderate advisories involving cross-tenant and cross-user cache disclosure and cache poisoning in `use cache` and Cache Components ([#329](https://github.com/robertwtucker/document-host/pull/329)).
+- `mongodb` 7.9.0 fixes CVE-2026-126835, where OIDC bearer tokens could be sent to domains outside the application's allowlist ([#331](https://github.com/robertwtucker/document-host/pull/331)).
+
+## [0.6.1] - 2026-06-14
+
+### Changed
+
+- Updated the container runtime base image from `distroless/nodejs24-debian12` to `distroless/nodejs24-debian13`.
+
 ## [0.6.0] - 2026-06-14
 
 ### Added
@@ -536,6 +564,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial release
 
 [unreleased]: https://github.com/robertwtucker/document-host/compare/v0.5.9...HEAD
+[Unreleased]: https://github.com/robertwtucker/document-host/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/robertwtucker/document-host/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/robertwtucker/document-host/compare/v0.5.10...v0.6.0
+[0.5.10]: https://github.com/robertwtucker/document-host/compare/v0.5.9...v0.5.10
 [0.5.9]: https://github.com/robertwtucker/document-host/compare/v0.5.8...v0.5.9
 [0.5.8]: https://github.com/robertwtucker/document-host/compare/v0.5.7...v0.5.8
 [0.5.7]: https://github.com/robertwtucker/document-host/compare/v0.5.6...v0.5.7
