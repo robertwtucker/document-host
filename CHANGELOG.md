@@ -23,11 +23,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bumped `postcss` to 8.5.32 ([#302](https://github.com/robertwtucker/document-host/pull/302), [#320](https://github.com/robertwtucker/document-host/pull/320), [#327](https://github.com/robertwtucker/document-host/pull/327)).
 - Bumped `@radix-ui/react-slot` to 1.3.3, `jose` to 6.2.4, `tailwind-merge` to 3.7.0, `prettier` to 3.9.9, and `prettier-plugin-tailwindcss` to 0.8.1 ([#304](https://github.com/robertwtucker/document-host/pull/304), [#308](https://github.com/robertwtucker/document-host/pull/308), [#318](https://github.com/robertwtucker/document-host/pull/318), [#306](https://github.com/robertwtucker/document-host/pull/306), [#305](https://github.com/robertwtucker/document-host/pull/305)).
 - Updated CI actions: `actions/checkout` to v7, `actions/setup-node` to v7, and `pnpm/action-setup` to v6 ([#314](https://github.com/robertwtucker/document-host/pull/314), [#328](https://github.com/robertwtucker/document-host/pull/328), [#313](https://github.com/robertwtucker/document-host/pull/313)).
+- Bumped `tailwindcss` and `@tailwindcss/postcss` to 4.3.5.
+- `vite` is now an explicit dev dependency (^7.3.8) instead of an auto-installed peer of `vitest` and `@vitejs/plugin-react`, so Dependabot can update it.
 
 ### Security
 
 - `next` 16.4.5 fixes several moderate advisories involving cross-tenant and cross-user cache disclosure and cache poisoning in `use cache` and Cache Components ([#329](https://github.com/robertwtucker/document-host/pull/329)).
 - `mongodb` 7.9.0 fixes CVE-2026-126835, where OIDC bearer tokens could be sent to domains outside the application's allowlist ([#331](https://github.com/robertwtucker/document-host/pull/331)).
+- Resolved all open Dependabot alerts in development tooling by moving transitive dependencies to patched versions: `vite` 7.3.8 (critical dev-server remote code execution, plus file-access and `launch-editor` issues), `cross-spawn` 7.1.2 (Windows command injection), `esbuild` 0.28.2, `js-yaml` 4.3.3, `postcss` 8.5.23+, `minimatch` 11.0.13, `brace-expansion` 1.1.22, `browserslist` 4.29.3, `@babel/core` 7.29.7, `@humanfs/node` 0.16.8, and `zod` 4.6.7.
+- `semver` 6.3.2 and 7.8.6 fix a ReDoS in range parsing.
 
 ## [0.6.1] - 2026-06-14
 
